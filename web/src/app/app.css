@@ -1,0 +1,89 @@
+:host { display: flex; flex-direction: column; min-height: 100dvh; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--c-navy);
+  color: #ffffff;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 8%), var(--shadow-1);
+}
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--s-2) var(--s-4);
+  min-height: 56px;
+}
+
+.brand { display: flex; gap: var(--s-2); align-items: center; }
+.brand__mark { display: inline-flex; line-height: 0; }
+.brand__text { display: grid; line-height: 1.15; }
+.brand__name { font-size: var(--fs-h3); font-weight: 700; }
+.brand__org { font-size: 12px; color: var(--c-on-navy-muted); }
+
+.topbar__status { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: flex-end; }
+.topbar__wide { display: none; }
+
+.env-badge,
+.session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--s-2);
+  border-radius: 999px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.env-badge { background: var(--c-mint); color: var(--c-mint-text); }
+.env-badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-action); }
+.session-pill { border: 1px solid rgb(216 242 233 / 55%); color: var(--c-mint); }
+
+.topbar__logout {
+  color: #ffffff;
+  background: transparent;
+  border-color: rgb(255 255 255 / 45%);
+}
+.topbar__logout:hover { background: var(--c-navy-2); }
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--s-4);
+}
+.main:focus { outline: none; }
+
+.workbench { display: grid; gap: var(--s-4); }
+.workbench__intro { display: grid; gap: var(--s-1); }
+.workbench__intro h1 { font-size: var(--fs-h2); }
+.workbench__grid { display: grid; gap: var(--s-4); align-items: start; }
+
+.footer {
+  padding: var(--s-4);
+  text-align: center;
+  border-top: 1px solid var(--c-border);
+}
+
+@media (min-width: 640px) {
+  .topbar__wide { display: inline; }
+  .main { padding: var(--s-5); }
+  .workbench__intro h1 { font-size: var(--fs-h1); }
+}
+
+@media (min-width: 1000px) {
+  .workbench__grid { grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: var(--s-5); }
+  .workbench__aside {
+    position: sticky;
+    top: 80px;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    border-radius: var(--radius-l);
+    scrollbar-gutter: stable;
+  }
+}

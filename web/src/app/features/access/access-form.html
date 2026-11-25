@@ -1,0 +1,78 @@
+<section class="access" aria-labelledby="access-title">
+  <div class="access__intro">
+    <p class="eyebrow">Horizonte Atendimento · demonstração</p>
+    <h1 id="access-title" class="access__title">Consulte normas internas com evidência verificável</h1>
+    <p class="access__lead">
+      O Fluxo IA responde em português usando apenas políticas aprovadas de RH, TI e operações, cita as
+      fontes e mostra o rastro de cada decisão do agente.
+    </p>
+    <ul class="access__facts" aria-label="O que esta demonstração faz">
+      <li><app-icon name="book" /> <span><strong>RAG com citações</strong> por documento e seção</span></li>
+      <li><app-icon name="route" /> <span><strong>Agente restrito</strong>: política, protocolo ou checklist</span></li>
+      <li><app-icon name="shield" /> <span><strong>Governança</strong>: recusas explícitas e orçamento de tokens</span></li>
+    </ul>
+  </div>
+
+  <div class="access__card panel" data-testid="access-form">
+    <div class="access__card-head">
+      <span class="access__lock" aria-hidden="true"><app-icon name="lock" /></span>
+      <div>
+        <h2>Acesso à estação</h2>
+        <p class="caption">Passe local de demonstração — não é autenticação corporativa.</p>
+      </div>
+    </div>
+
+    @if (auth.notice(); as notice) {
+      <div class="notice tone-info" role="status">
+        <app-icon name="alert" />
+        <p class="notice__body">{{ notice }}</p>
+      </div>
+    }
+
+    <form (submit)="submit($event)" novalidate class="access__form">
+      <div class="field">
+        <label class="field__label" for="passcode">Passe de demonstração</label>
+        <div class="access__input-row">
+          <input
+            #passcodeInput
+            id="passcode"
+            name="passcode"
+            class="input"
+            [type]="reveal() ? 'text' : 'password'"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            required
+            [value]="passcode()"
+            (input)="onInput($event)"
+            [attr.aria-invalid]="error() ? 'true' : null"
+            [attr.aria-describedby]="error() ? 'passcode-hint passcode-error' : 'passcode-hint'"
+          />
+          <button
+            type="button"
+            class="btn btn--ghost btn--small access__reveal"
+            [attr.aria-pressed]="reveal()"
+            (click)="reveal.set(!reveal())"
+          >
+            {{ reveal() ? 'Ocultar' : 'Mostrar' }}<span class="sr-only"> passe</span>
+          </button>
+        </div>
+        <p id="passcode-hint" class="field__hint">
+          Use o passe informado na inicialização da API. O token emitido fica apenas na memória desta aba.
+        </p>
+        @if (error(); as message) {
+          <p id="passcode-error" class="field-error"><app-icon name="alert" /> {{ message }}</p>
+        }
+      </div>
+
+      <button type="submit" class="btn btn--primary access__submit" [disabled]="busy()" [attr.aria-busy]="busy()">
+        @if (busy()) {
+          <span class="access__spinner" aria-hidden="true"></span> Validando…
+        } @else {
+          Entrar na estação <app-icon name="chevron" />
+        }
+      </button>
+    </form>
+    <p class="caption access__foot">Dados inteiramente sintéticos · nenhuma informação sai da máquina local.</p>
+  </div>
+</section>

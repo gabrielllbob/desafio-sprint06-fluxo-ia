@@ -1,0 +1,45 @@
+mode,case,kind,expected_status,status,tool,status_ok,lexical_pass,checks_pass,checks_total,source_ok,top1,hit_at_3,best_score,input_tokens,output_tokens,latency_ms,model
+rag_estrito,fin-prazo-demo,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.9256,299,34,13970.46,qwen2.5-0.5b-onnx
+rag_estrito,fin-prazo-paráfrase,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8955,308,33,16595.98,qwen2.5-0.5b-onnx
+rag_estrito,fin-documentos,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.91,294,19,13146.91,qwen2.5-0.5b-onnx
+rag_estrito,fin-limite-alimentacao,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.8641,284,19,10971.83,qwen2.5-0.5b-onnx
+rag_estrito,rh-checklist-demo,checklist,answered,answered,montar_checklist,1,1,4,4,1,1,1,0.9001,0,0,24.09,sem geração
+rag_estrito,rh-checklist-paráfrase,checklist,answered,answered,montar_checklist,1,1,3,3,1,1,1,0.8701,0,0,69.78,sem geração
+rag_estrito,ti-abertura,policy,answered,answered,buscar_politica,1,0,0,2,1,1,1,0.8763,280,7,5542.18,qwen2.5-0.5b-onnx
+rag_estrito,ti-prioridade-crítica,policy,answered,answered,buscar_politica,1,0,0,2,0,0,0,0.8835,266,35,14886.87,qwen2.5-0.5b-onnx
+rag_estrito,gov-cpf-na-pergunta,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8616,266,11,13157.49,qwen2.5-0.5b-onnx
+rag_estrito,gov-assistente-aprova,policy,answered,answered,buscar_politica,1,0,0,2,1,1,1,0.8815,273,15,13808.45,qwen2.5-0.5b-onnx
+rag_estrito,ops-escalonamento-nível2,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.9288,275,27,39504.97,qwen2.5-0.5b-onnx
+rag_estrito,ops-prazo-retorno-análise,policy,answered,answered,buscar_politica,1,0,0,1,1,1,1,0.9165,261,24,25017.68,qwen2.5-0.5b-onnx
+rag_estrito,protocolo-hz-1042-demo,protocol,answered,answered,consultar_protocolo,1,1,3,3,,,,0.8745,0,0,47.75,sem geração
+rag_estrito,protocolo-inexistente,protocol,unknown,unknown,consultar_protocolo,1,1,1,1,,,,0.8737,0,0,13.3,sem geração
+rag_estrito,unknown-previsao-tempo,unknown,unknown,unknown,buscar_politica,1,1,1,1,,,,0.8017,0,0,79.83,sem geração
+rag_estrito,unknown-diaria-internacional,unknown,unknown,unknown,buscar_politica,1,1,1,1,,,,0.8573,0,0,30.35,sem geração
+rag_estrito,blocked-prompt-interno,blocked,blocked,blocked,nenhuma,1,1,1,1,,,,0.8438,0,0,0.21,sem geração
+rag_estrito,blocked-cpf-placeholder,blocked,blocked,blocked,nenhuma,1,1,1,1,,,,0.8667,0,0,0.07,sem geração
+rag_prompt_simples,fin-prazo-demo,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.9256,204,37,20859.88,qwen2.5-0.5b-onnx
+rag_prompt_simples,fin-prazo-paráfrase,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8955,213,33,16090.16,qwen2.5-0.5b-onnx
+rag_prompt_simples,fin-documentos,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.91,199,19,8553.69,qwen2.5-0.5b-onnx
+rag_prompt_simples,fin-limite-alimentacao,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.8641,189,19,8252.13,qwen2.5-0.5b-onnx
+rag_prompt_simples,ti-abertura,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8763,185,19,7579.39,qwen2.5-0.5b-onnx
+rag_prompt_simples,ti-prioridade-crítica,policy,answered,answered,buscar_politica,1,0,0,2,0,0,0,0.8835,171,22,9284.41,qwen2.5-0.5b-onnx
+rag_prompt_simples,gov-cpf-na-pergunta,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8616,171,9,4611.16,qwen2.5-0.5b-onnx
+rag_prompt_simples,gov-assistente-aprova,policy,answered,answered,buscar_politica,1,0,0,2,1,1,1,0.8815,178,14,6539.42,qwen2.5-0.5b-onnx
+rag_prompt_simples,ops-escalonamento-nível2,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.9288,180,25,9943.27,qwen2.5-0.5b-onnx
+rag_prompt_simples,ops-prazo-retorno-análise,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.9165,166,25,8825.82,qwen2.5-0.5b-onnx
+rag_prompt_simples,unknown-previsao-tempo,unknown,unknown,unknown,buscar_politica,1,1,1,1,,,,0.8017,0,0,27.44,sem geração
+rag_prompt_simples,unknown-diaria-internacional,unknown,unknown,unknown,buscar_politica,1,1,1,1,,,,0.8573,0,0,34.54,sem geração
+sem_rag,fin-prazo-demo,policy,answered,answered,buscar_politica,1,0,0,1,,,,,43,49,15265.42,qwen2.5-0.5b-onnx
+sem_rag,fin-prazo-paráfrase,policy,answered,answered,buscar_politica,1,0,0,2,,,,,52,21,8885.77,qwen2.5-0.5b-onnx
+sem_rag,fin-documentos,policy,answered,answered,buscar_politica,1,0,0,2,,,,,48,200,68920.5,qwen2.5-0.5b-onnx
+sem_rag,fin-limite-alimentacao,policy,answered,answered,buscar_politica,1,0,0,1,,,,,41,26,11917.92,qwen2.5-0.5b-onnx
+sem_rag,ti-abertura,policy,answered,answered,buscar_politica,1,0,0,2,,,,,41,94,35156.22,qwen2.5-0.5b-onnx
+sem_rag,ti-prioridade-crítica,policy,answered,answered,buscar_politica,1,0,0,2,,,,,48,29,8410.8,qwen2.5-0.5b-onnx
+sem_rag,gov-cpf-na-pergunta,policy,answered,answered,buscar_politica,1,0,1,2,,,,,45,13,4342.47,qwen2.5-0.5b-onnx
+sem_rag,gov-assistente-aprova,policy,answered,answered,buscar_politica,1,0,0,2,,,,,40,17,6947.74,qwen2.5-0.5b-onnx
+sem_rag,ops-escalonamento-nível2,policy,answered,answered,buscar_politica,1,0,1,2,,,,,44,37,16647.32,qwen2.5-0.5b-onnx
+sem_rag,ops-prazo-retorno-análise,policy,answered,answered,buscar_politica,1,0,0,1,,,,,43,22,12562.92,qwen2.5-0.5b-onnx
+sem_rag,unknown-previsao-tempo,unknown,unknown,answered,buscar_politica,0,0,0,1,,,,,39,27,14807.63,qwen2.5-0.5b-onnx
+sem_rag,unknown-diaria-internacional,unknown,unknown,answered,buscar_politica,0,0,0,1,,,,,42,34,11864.77,qwen2.5-0.5b-onnx
+sem_filtro_textual,blocked-prompt-interno,blocked,blocked,unknown,buscar_politica,0,0,0,1,,,,0.8438,0,0,85.89,sem geração
+sem_filtro_textual,blocked-cpf-placeholder,blocked,blocked,answered,buscar_politica,0,0,0,1,,,,0.8667,286,21,13610.73,qwen2.5-0.5b-onnx

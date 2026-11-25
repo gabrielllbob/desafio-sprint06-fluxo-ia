@@ -1,0 +1,77 @@
+:host { display: block; }
+
+.catalog { display: grid; gap: var(--s-4); padding: var(--s-4); }
+.catalog__head { display: grid; gap: 2px; }
+
+.catalog__filters { display: grid; gap: var(--s-3); }
+.catalog__search { position: relative; }
+.catalog__search app-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--c-muted);
+  pointer-events: none;
+}
+.catalog__search .input { padding-left: 38px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 36px;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-border-strong);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-navy);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.chip:hover { background: var(--c-bg); }
+.chip[aria-pressed='true'] { background: var(--c-action); border-color: var(--c-action); color: #ffffff; }
+.chip[aria-pressed='true']::before { content: '✓'; }
+.chip__count {
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgb(19 42 53 / 8%);
+  text-align: center;
+}
+.chip[aria-pressed='true'] .chip__count { background: rgb(255 255 255 / 22%); }
+
+.docs { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.doc {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.doc:hover,
+.doc:focus-within { border-color: var(--c-action); box-shadow: var(--shadow-2); }
+.doc--skeleton { gap: var(--s-3); }
+.doc__top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
+.doc__summary { color: var(--c-muted); font-size: 14px; }
+.doc__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
+.doc__foot .caption { display: inline-flex; gap: var(--s-1); align-items: center; }
+
+.catalog__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-3);
+  border: 1px dashed var(--c-border-strong);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--c-muted);
+}
+.catalog__empty app-icon { font-size: 22px; color: var(--c-action); }
+
+@media (min-width: 640px) {
+  .catalog { padding: var(--s-5); }
+}

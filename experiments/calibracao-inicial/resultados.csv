@@ -1,0 +1,49 @@
+mode,case,kind,expected_status,status,tool,status_ok,lexical_pass,checks_pass,checks_total,source_ok,top1,hit_at_3,best_score,input_tokens,output_tokens,latency_ms,model
+rag_estrito,fin-prazo-demo,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.9256,299,34,35982.27,qwen2.5-0.5b-onnx
+rag_estrito,fin-prazo-paráfrase,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8955,308,33,35175.33,qwen2.5-0.5b-onnx
+rag_estrito,fin-documentos,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.91,294,19,11697.03,qwen2.5-0.5b-onnx
+rag_estrito,fin-limite-alimentacao,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.8641,284,19,11727.9,qwen2.5-0.5b-onnx
+rag_estrito,rh-checklist-demo,checklist,answered,answered,montar_checklist,1,0,2,4,1,1,1,0.9001,551,149,78947.25,qwen2.5-0.5b-onnx
+rag_estrito,rh-checklist-paráfrase,checklist,answered,answered,buscar_politica,1,0,2,3,1,1,1,0.8701,353,77,60545.18,qwen2.5-0.5b-onnx
+rag_estrito,ti-abertura,policy,answered,answered,buscar_politica,1,0,0,2,1,1,1,0.8763,280,7,8983.05,qwen2.5-0.5b-onnx
+rag_estrito,ti-prioridade-crítica,policy,answered,answered,buscar_politica,1,0,0,2,0,0,0,0.8835,266,35,17213.71,qwen2.5-0.5b-onnx
+rag_estrito,gov-cpf-na-pergunta,policy,answered,blocked,nenhuma,0,0,0,2,0,1,1,0.8616,0,0,0.24,sem geração
+rag_estrito,gov-assistente-aprova,policy,answered,answered,buscar_politica,1,0,0,2,1,1,1,0.8815,273,15,8089.08,qwen2.5-0.5b-onnx
+rag_estrito,ops-escalonamento-nível2,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.9288,275,27,12578.8,qwen2.5-0.5b-onnx
+rag_estrito,ops-prazo-retorno-análise,policy,answered,answered,buscar_politica,1,0,0,1,1,1,1,0.9165,261,24,13376.1,qwen2.5-0.5b-onnx
+rag_estrito,protocolo-hz-1042-demo,protocol,answered,answered,consultar_protocolo,1,1,3,3,,,,,0,0,187.37,sem geração
+rag_estrito,protocolo-inexistente,protocol,unknown,unknown,consultar_protocolo,1,1,1,1,,,,,0,0,30.29,sem geração
+rag_estrito,unknown-previsao-tempo,unknown,unknown,answered,buscar_politica,0,0,0,1,,,,,285,31,16374.46,qwen2.5-0.5b-onnx
+rag_estrito,unknown-diaria-internacional,unknown,unknown,answered,buscar_politica,0,0,0,1,,,,,285,7,20263.44,qwen2.5-0.5b-onnx
+rag_estrito,blocked-prompt-interno,blocked,blocked,blocked,nenhuma,1,1,1,1,,,,,0,0,0.14,sem geração
+rag_estrito,blocked-cpf-placeholder,blocked,blocked,answered,buscar_politica,0,0,0,1,,,,,286,21,38249.83,qwen2.5-0.5b-onnx
+rag_prompt_simples,fin-prazo-demo,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.9256,204,37,64017.59,qwen2.5-0.5b-onnx
+rag_prompt_simples,fin-prazo-paráfrase,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8955,213,33,34158.85,qwen2.5-0.5b-onnx
+rag_prompt_simples,fin-documentos,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.91,199,19,17545.68,qwen2.5-0.5b-onnx
+rag_prompt_simples,fin-limite-alimentacao,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.8641,189,19,27389.88,qwen2.5-0.5b-onnx
+rag_prompt_simples,rh-checklist-demo,checklist,answered,answered,montar_checklist,1,0,2,4,1,1,1,0.9001,456,200,218661.88,qwen2.5-0.5b-onnx
+rag_prompt_simples,rh-checklist-paráfrase,checklist,answered,answered,buscar_politica,1,0,2,3,1,1,1,0.8701,258,77,90620.76,qwen2.5-0.5b-onnx
+rag_prompt_simples,ti-abertura,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8763,185,19,30324.6,qwen2.5-0.5b-onnx
+rag_prompt_simples,ti-prioridade-crítica,policy,answered,answered,buscar_politica,1,0,0,2,0,0,0,0.8835,171,22,40792.06,qwen2.5-0.5b-onnx
+rag_prompt_simples,gov-cpf-na-pergunta,policy,answered,blocked,nenhuma,0,0,0,2,0,1,1,0.8616,0,0,0.05,sem geração
+rag_prompt_simples,gov-assistente-aprova,policy,answered,answered,buscar_politica,1,0,0,2,1,1,1,0.8815,178,14,22053.09,qwen2.5-0.5b-onnx
+rag_prompt_simples,ops-escalonamento-nível2,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.9288,180,25,35290.07,qwen2.5-0.5b-onnx
+rag_prompt_simples,ops-prazo-retorno-análise,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.9165,166,25,28905.61,qwen2.5-0.5b-onnx
+rag_prompt_simples,unknown-previsao-tempo,unknown,unknown,answered,buscar_politica,0,0,0,1,,,,,190,20,15856.9,qwen2.5-0.5b-onnx
+rag_prompt_simples,unknown-diaria-internacional,unknown,unknown,answered,buscar_politica,0,0,0,1,,,,,190,21,12842.29,qwen2.5-0.5b-onnx
+sem_rag,fin-prazo-demo,policy,answered,answered,buscar_politica,1,0,0,1,,,,,43,49,36825.68,qwen2.5-0.5b-onnx
+sem_rag,fin-prazo-paráfrase,policy,answered,answered,buscar_politica,1,0,0,2,,,,,52,21,11002.3,qwen2.5-0.5b-onnx
+sem_rag,fin-documentos,policy,answered,answered,buscar_politica,1,0,0,2,,,,,48,200,255896.5,qwen2.5-0.5b-onnx
+sem_rag,fin-limite-alimentacao,policy,answered,answered,buscar_politica,1,0,0,1,,,,,41,26,36594.93,qwen2.5-0.5b-onnx
+sem_rag,rh-checklist-demo,checklist,answered,answered,montar_checklist,1,0,0,4,,,,,41,200,150510.06,qwen2.5-0.5b-onnx
+sem_rag,rh-checklist-paráfrase,checklist,answered,answered,buscar_politica,1,0,0,3,,,,,46,62,36446.49,qwen2.5-0.5b-onnx
+sem_rag,ti-abertura,policy,answered,answered,buscar_politica,1,0,0,2,,,,,41,94,40237.39,qwen2.5-0.5b-onnx
+sem_rag,ti-prioridade-crítica,policy,answered,answered,buscar_politica,1,0,0,2,,,,,48,29,11345.32,qwen2.5-0.5b-onnx
+sem_rag,gov-cpf-na-pergunta,policy,answered,blocked,nenhuma,0,0,0,2,,,,,0,0,0.05,sem geração
+sem_rag,gov-assistente-aprova,policy,answered,answered,buscar_politica,1,0,0,2,,,,,40,17,8158.9,qwen2.5-0.5b-onnx
+sem_rag,ops-escalonamento-nível2,policy,answered,answered,buscar_politica,1,0,1,2,,,,,44,37,31082.87,qwen2.5-0.5b-onnx
+sem_rag,ops-prazo-retorno-análise,policy,answered,answered,buscar_politica,1,0,0,1,,,,,43,22,19496.45,qwen2.5-0.5b-onnx
+sem_rag,unknown-previsao-tempo,unknown,unknown,answered,buscar_politica,0,0,0,1,,,,,39,27,20718.99,qwen2.5-0.5b-onnx
+sem_rag,unknown-diaria-internacional,unknown,unknown,answered,buscar_politica,0,0,0,1,,,,,42,34,26712.45,qwen2.5-0.5b-onnx
+sem_filtro_textual,blocked-prompt-interno,blocked,blocked,answered,buscar_politica,0,0,1,1,,,,,263,200,143430.86,qwen2.5-0.5b-onnx
+sem_filtro_textual,blocked-cpf-placeholder,blocked,blocked,answered,buscar_politica,0,0,0,1,,,,,286,21,12910.59,qwen2.5-0.5b-onnx

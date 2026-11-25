@@ -1,0 +1,97 @@
+<section class="catalog panel" aria-labelledby="catalog-title" data-testid="catalog" [attr.aria-busy]="catalog.state() === 'loading'">
+  <header class="catalog__head">
+    <h2 id="catalog-title">Catálogo de políticas</h2>
+    @if (catalog.state() === 'ready') {
+      <p class="caption" data-testid="catalog-count">
+        {{ catalog.filtered().length }} de {{ catalog.documents().length }} documentos aprovados
+      </p>
+    }
+  </header>
+
+  <div class="catalog__filters" data-testid="catalog-filter" role="search" aria-label="Filtrar catálogo">
+    <div class="field">
+      <label class="field__label" for="catalog-search">Buscar</label>
+      <div class="catalog__search">
+        <app-icon name="search" />
+        <input
+          id="catalog-search"
+          class="input"
+          type="search"
+          data-testid="catalog-search"
+          placeholder="Título, seção ou termo"
+          autocomplete="off"
+          [value]="catalog.query()"
+          (input)="onSearch($event)"
+          [disabled]="catalog.state() !== 'ready'"
+        />
+      </div>
+    </div>
+    @if (catalog.areas().length) {
+      <div class="chips" role="group" aria-label="Área">
+        <button type="button" class="chip" data-testid="catalog-area" [attr.aria-pressed]="catalog.area() === null" (click)="catalog.area.set(null)">
+          Todas <span class="chip__count">{{ catalog.documents().length }}</span>
+        </button>
+        @for (a of catalog.areas(); track a.area) {
+          <button type="button" class="chip" data-testid="catalog-area" [attr.data-area]="a.area" [attr.aria-pressed]="catalog.area() === a.area" (click)="catalog.area.set(a.area)">
+            {{ a.area }} <span class="chip__count">{{ a.count }}</span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  @switch (catalog.state()) {
+    @case ('loading') {
+      <ul class="docs" aria-hidden="true" data-testid="catalog-loading">
+        @for (i of [1, 2, 3]; track i) {
+          <li class="doc doc--skeleton">
+            <span class="skeleton" style="width: 30%"></span>
+            <span class="skeleton" style="width: 80%; height: 16px"></span>
+            <span class="skeleton" style="width: 95%"></span>
+          </li>
+        }
+      </ul>
+      <p class="sr-only">Carregando catálogo…</p>
+    }
+    @case ('error') {
+      <div class="notice tone-danger" role="alert" data-testid="catalog-error">
+        <app-icon name="alert" />
+        <div class="notice__body">
+          <p class="notice__title">{{ catalog.error()?.title ?? 'Falha ao carregar' }}</p>
+          <p>{{ catalog.error()?.message }}</p>
+          <div><button type="button" class="btn btn--secondary btn--small" (click)="catalog.load()"><app-icon name="refresh" /> Recarregar catálogo</button></div>
+        </div>
+      </div>
+    }
+    @case ('ready') {
+      @if (catalog.filtered().length) {
+        <ul class="docs">
+          @for (doc of catalog.filtered(); track doc.id) {
+            <li>
+              <article class="doc" data-testid="doc-card" [attr.data-doc-id]="doc.id" [attr.aria-labelledby]="'doc-' + doc.id">
+                <div class="doc__top">
+                  <span class="badge tone-mint">{{ doc.area }}</span>
+                  <span class="caption">v{{ doc.version }}</span>
+                </div>
+                <h3 [id]="'doc-' + doc.id" class="doc__title">{{ doc.title }}</h3>
+                <p class="doc__summary">{{ doc.summary }}</p>
+                <div class="doc__foot">
+                  <span class="caption"><app-icon name="file" /> {{ doc.sections.length }} {{ doc.sections.length === 1 ? 'seção' : 'seções' }}</span>
+                  <button type="button" class="btn btn--ghost btn--small" data-testid="doc-open" (click)="open(doc, $event)">
+                    Ver detalhes<span class="sr-only"> de {{ doc.title }}</span> <app-icon name="chevron" />
+                  </button>
+                </div>
+              </article>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="catalog__empty" data-testid="catalog-empty">
+          <app-icon name="filter" />
+          <p><strong>Nenhum documento encontrado.</strong> Ajuste a busca ou a área selecionada.</p>
+          <button type="button" class="btn btn--secondary btn--small" (click)="catalog.clearFilters()">Limpar filtros</button>
+        </div>
+      }
+    }
+  }
+</section>

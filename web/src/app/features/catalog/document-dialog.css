@@ -1,0 +1,90 @@
+.dialog {
+  width: min(760px, calc(100vw - 24px));
+  max-height: min(88dvh, 900px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-l);
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: var(--shadow-3);
+}
+.dialog[open] { animation: rise var(--t-med) var(--ease); }
+.dialog::backdrop { background: rgb(19 42 53 / 55%); }
+
+.dialog__frame { display: flex; flex-direction: column; max-height: inherit; }
+
+.dialog__head {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5) 64px var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--c-border);
+}
+.dialog__meta { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.dialog__title:focus { outline: none; }
+.dialog__title:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.dialog__summary { color: var(--c-muted); }
+.dialog__close { position: absolute; top: var(--s-3); right: var(--s-3); }
+
+.dialog__content {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog__toc ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dialog__toc a {
+  display: inline-block;
+  padding: var(--s-1) var(--s-3);
+  border-radius: 999px;
+  background: var(--c-bg);
+  color: var(--c-action);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.dialog__section {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  scroll-margin-top: var(--s-3);
+}
+.dialog__section.is-target { border-color: var(--c-success); background: var(--c-success-bg); }
+.dialog__section h3 { display: flex; gap: var(--s-2); align-items: center; }
+.dialog__num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-mint);
+  color: var(--c-mint-text);
+  font-size: var(--fs-caption);
+}
+.dialog__cited { justify-self: start; }
+.dialog__text { white-space: pre-line; overflow-wrap: anywhere; }
+
+.dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--s-3) var(--s-5);
+  border-top: 1px solid var(--c-border);
+}
+
+@media (max-width: 599px) {
+  .dialog { width: calc(100vw - 16px); max-height: 92dvh; }
+  .dialog__head { padding: var(--s-4) 60px var(--s-3) var(--s-4); }
+  .dialog__content { padding: var(--s-3) var(--s-4); }
+  .dialog__foot .btn { width: 100%; }
+}

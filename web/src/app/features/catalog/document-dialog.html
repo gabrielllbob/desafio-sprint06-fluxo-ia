@@ -1,0 +1,68 @@
+<dialog
+  #dialog
+  class="dialog"
+  data-testid="doc-dialog"
+  aria-labelledby="dialog-title"
+  aria-describedby="dialog-summary"
+  (close)="closed.emit()"
+  (click)="onBackdrop($event)"
+>
+  @if (document(); as doc) {
+    <div class="dialog__frame">
+      <header class="dialog__head">
+        <div class="dialog__meta">
+          <span class="badge tone-mint">{{ doc.area }}</span>
+          <span class="caption">Versão {{ doc.version }} · {{ doc.sections.length }} seções</span>
+        </div>
+        <h2 id="dialog-title" class="dialog__title" tabindex="-1">{{ doc.title }}</h2>
+        <p id="dialog-summary" class="dialog__summary">{{ doc.summary }}</p>
+        <button type="button" class="btn btn--ghost btn--icon dialog__close" data-testid="doc-dialog-close" (click)="close()" aria-label="Fechar detalhes do documento">
+          <app-icon name="x" />
+        </button>
+      </header>
+
+      <div class="dialog__content">
+        <div class="notice tone-warning" role="note">
+          <app-icon name="alert" />
+          <p class="notice__body">
+            Documento sintético para demonstração. Em caso de dúvida, a área responsável prevalece; o assistente não autoriza despesas nem decisões de RH.
+          </p>
+        </div>
+
+        @if (doc.sections.length > 1) {
+          <nav aria-label="Seções do documento" class="dialog__toc">
+            <ol>
+              @for (s of doc.sections; track s.id) {
+                <li><a [href]="'#sec-' + s.id" (click)="jumpTo(s.id, $event)">{{ s.title }}</a></li>
+              }
+            </ol>
+          </nav>
+        }
+
+        @for (s of doc.sections; track s.id; let i = $index) {
+          <section
+            #sectionEl
+            class="dialog__section"
+            [id]="'sec-' + s.id"
+            [attr.data-section-id]="s.id"
+            [class.is-target]="s.id === sectionId()"
+            tabindex="-1"
+            [attr.aria-labelledby]="'sec-title-' + s.id"
+          >
+            <h3 [id]="'sec-title-' + s.id"><span class="dialog__num" aria-hidden="true">{{ i + 1 }}</span> {{ s.title }}</h3>
+            @if (s.id === sectionId()) {
+              <p class="badge tone-success dialog__cited"><app-icon name="check" /> Seção citada na resposta</p>
+            }
+            <p class="dialog__text">{{ s.text }}</p>
+          </section>
+        } @empty {
+          <p class="caption">Este documento não possui seções publicadas.</p>
+        }
+      </div>
+
+      <footer class="dialog__foot">
+        <button type="button" class="btn btn--primary" (click)="close()">Fechar</button>
+      </footer>
+    </div>
+  }
+</dialog>

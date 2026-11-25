@@ -1,0 +1,86 @@
+<section class="chat panel" aria-labelledby="chat-title" data-testid="chat">
+  <header class="chat__head">
+    <div>
+      <h2 id="chat-title">Assistente de consulta</h2>
+      <p class="caption">Respostas em português, com fontes e rastro do agente.</p>
+    </div>
+    @if (chat.turns().length) {
+      <button type="button" class="btn btn--ghost btn--small" (click)="chat.reset()" [disabled]="chat.pending()">
+        <app-icon name="refresh" /> Nova conversa
+      </button>
+    }
+  </header>
+
+  <div class="suggestions" data-testid="suggestions">
+    <h3 class="eyebrow" id="suggestions-title">Perguntas sugeridas</h3>
+    <ul class="suggestions__list" aria-labelledby="suggestions-title">
+      @for (s of suggestions; track s.text) {
+        <li>
+          <button type="button" class="suggestion" data-testid="suggestion" [disabled]="chat.pending()" (click)="ask(s.text)">
+            <span class="suggestion__tag"><app-icon [name]="s.icon" /> {{ s.tag }}</span>
+            <span class="suggestion__text">{{ s.text }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <ol class="conversation" aria-label="Histórico da conversa" data-testid="conversation">
+    @for (turn of chat.turns(); track turn.id) {
+      <li class="turn">
+        <p class="turn__question"><span class="sr-only">Você perguntou: </span>{{ turn.question }}</p>
+        @if (turn.state === 'pending') {
+          <div class="turn__loading" data-testid="chat-loading" aria-busy="true">
+            <p class="caption"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Consultando políticas e preparando a resposta…</p>
+            <span class="skeleton" style="width: 92%"></span>
+            <span class="skeleton" style="width: 78%"></span>
+            <span class="skeleton" style="width: 55%"></span>
+          </div>
+        } @else if (turn.state === 'error' && turn.error) {
+          <div class="notice tone-danger" role="alert" data-testid="chat-error">
+            <app-icon name="alert" />
+            <div class="notice__body">
+              <p class="notice__title">{{ turn.error.title }}</p>
+              <p>{{ turn.error.message }}</p>
+              @if (turn.error.retryable) {
+                <div><button type="button" class="btn btn--secondary btn--small" (click)="chat.retry(turn.id)" [disabled]="chat.pending()">
+                  <app-icon name="refresh" /> Tentar novamente
+                </button></div>
+              }
+            </div>
+          </div>
+        } @else if (turn.response) {
+          <app-answer-card [response]="turn.response" [turnId]="turn.id" [canOpen]="canOpen()" (openSource)="openSource.emit($event)" />
+        }
+      </li>
+    } @empty {
+      <li class="conversation__empty" data-testid="chat-empty">
+        <app-icon name="spark" />
+        <p><strong>Nenhuma pergunta ainda.</strong> Escolha uma sugestão acima ou escreva sua dúvida sobre políticas, protocolos ou checklists.</p>
+      </li>
+    }
+  </ol>
+
+  <form class="composer" (submit)="submit($event)" data-testid="chat-form" novalidate>
+    <label class="field__label" for="chat-input">Sua pergunta</label>
+    <textarea
+      #questionInput
+      id="chat-input"
+      class="input composer__input"
+      data-testid="chat-input"
+      rows="3"
+      [attr.maxlength]="maxLength"
+      placeholder="Ex.: Quais documentos preciso para solicitar férias?"
+      aria-describedby="chat-help"
+      [value]="draft()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    ></textarea>
+    <div class="composer__foot">
+      <p id="chat-help" class="caption">Ctrl + Enter envia · {{ draft().length }}/{{ maxLength }} caracteres</p>
+      <button type="submit" class="btn btn--primary" data-testid="chat-submit" [disabled]="chat.pending()" [attr.aria-busy]="chat.pending()">
+        <app-icon name="send" /> {{ chat.pending() ? 'Consultando…' : 'Enviar' }}
+      </button>
+    </div>
+  </form>
+</section>

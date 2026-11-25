@@ -1,0 +1,10 @@
+flowchart LR
+  U[Colaborador] -->|Navegador| W[Angular 22]
+  W -->|JWT| A[ASP.NET Core 10]
+  A -->|Autorização interna| P[FastAPI: agente]
+  P -->|Busca semântica| E[Índice vetorial em memória]
+  M[Políticas sintéticas Markdown] -->|Ingestão por seção + E5| E
+  P -->|Pergunta + trechos| Q[Qwen 2.5 local ONNX]
+  P -.->|Alternativa opcional| B[Amazon Bedrock Converse]
+  P -->|Consultar protocolo| A
+  A -->|Consulta parametrizada| S[(SQLite sintético)]

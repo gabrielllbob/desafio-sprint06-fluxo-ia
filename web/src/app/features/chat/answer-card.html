@@ -1,0 +1,117 @@
+@let r = response();
+<article
+  class="answer"
+  [class]="'answer answer--' + meta().tone"
+  data-testid="chat-response"
+  [attr.data-status]="r.status"
+  [attr.aria-labelledby]="'answer-status-' + turnId()"
+>
+  <header class="answer__head">
+    <span class="badge" [class]="'badge tone-' + meta().tone" [id]="'answer-status-' + turnId()">
+      <app-icon [name]="meta().icon" />
+      {{ meta().label }}
+    </span>
+    @if (r.tool) {
+      <span class="badge tone-mint" title="Ferramenta escolhida pelo agente">
+        <app-icon name="route" /> <span class="sr-only">Ferramenta: </span>{{ tool() }}
+      </span>
+    }
+  </header>
+
+  <div class="answer__body">
+    @for (block of blocks(); track $index) {
+      @if (block.kind === 'paragraph') {
+        <p>{{ block.text }}</p>
+      } @else if (block.ordered) {
+        <ol>
+          @for (item of block.items; track $index) {
+            <li>{{ item.text }}</li>
+          }
+        </ol>
+      } @else {
+        <ul [class.answer__checklist]="block.items[0]?.check">
+          @for (item of block.items; track $index) {
+            <li [class.is-check]="item.check">{{ item.text }}</li>
+          }
+        </ul>
+      }
+    } @empty {
+      <p class="answer__empty">{{ meta().description }}</p>
+    }
+  </div>
+
+  @if (r.status !== 'answered' && blocks().length) {
+    <p class="answer__hint caption"><app-icon [name]="meta().icon" /> {{ meta().description }}</p>
+  }
+
+  @if (r.sources.length) {
+    <details class="answer__section" data-testid="chat-sources" open>
+      <summary>
+        <app-icon name="book" class="answer__chev" />
+        Fontes citadas <span class="answer__count">{{ r.sources.length }}</span>
+      </summary>
+      <ol class="sources">
+        @for (source of r.sources; track source.id + $index; let i = $index) {
+          <li class="source">
+            <details class="source__details">
+              <summary class="source__summary">
+                <span class="source__rank" aria-hidden="true">{{ i + 1 }}</span>
+                <span class="source__titles">
+                  <span class="source__title">{{ source.title }}</span>
+                  @if (source.section) {
+                    <span class="source__section">§ {{ source.section }}</span>
+                  }
+                </span>
+                <span class="source__score">
+                  <span class="sr-only">Similaridade </span>{{ formatScore(source.score) }}
+                  <span class="source__bar" aria-hidden="true"><span [style.width.%]="scorePercent(source.score)"></span></span>
+                </span>
+              </summary>
+              <div class="source__body">
+                @if (source.excerpt) {
+                  <blockquote class="source__excerpt">{{ source.excerpt }}</blockquote>
+                } @else {
+                  <p class="caption">Trecho não informado pela API.</p>
+                }
+                @if (canOpen()(source)) {
+                  <button type="button" class="btn btn--secondary btn--small" (click)="open(source, $event)">
+                    <app-icon name="file" /> Abrir no catálogo<span class="sr-only">: {{ source.title }}</span>
+                  </button>
+                }
+              </div>
+            </details>
+          </li>
+        }
+      </ol>
+    </details>
+  } @else if (r.status === 'answered') {
+    <p class="caption answer__nosource"><app-icon name="book" />
+      {{ r.tool === 'consultar_protocolo' ? 'Fonte: registro sintético de protocolos (SQLite).' : 'Nenhuma fonte documental foi retornada para esta resposta.' }}
+    </p>
+  }
+
+  @if (r.trace.length) {
+    <details class="answer__section" data-testid="chat-trace">
+      <summary>
+        <app-icon name="route" class="answer__chev" />
+        Rastro do agente <span class="answer__count">{{ r.trace.length }}</span>
+      </summary>
+      <ol class="trace">
+        @for (step of r.trace; track $index) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    </details>
+  }
+
+  <dl class="answer__meta">
+    @if (r.model) {
+      <div><dt><app-icon name="cpu" /> Modelo</dt><dd>{{ r.model }}</dd></div>
+    }
+    <div><dt><app-icon name="clock" /> Latência</dt><dd>{{ latency() }}</dd></div>
+    <div>
+      <dt><app-icon name="spark" /> Tokens</dt>
+      <dd>{{ tokens().input }} entrada · {{ tokens().output }} saída</dd>
+    </div>
+  </dl>
+</article>

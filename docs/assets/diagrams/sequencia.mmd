@@ -1,0 +1,37 @@
+sequenceDiagram
+  actor C as Colaborador
+  participant W as Angular
+  participant A as Gateway .NET
+  participant P as FastAPI / agente
+  participant E as E5 + índice
+  participant M as Modelo
+  participant D as SQLite
+  C->>W: Pergunta
+  W->>A: POST /api/chat + Bearer
+  A->>A: Valida sessão e entrada
+  A->>P: POST /ask + token interno
+  P->>P: Guardrail e seleção da ferramenta
+  alt Pergunta bloqueada
+    P-->>A: Recusa sem geração
+  else Consulta de protocolo
+    P->>A: GET /internal/protocols/{id}
+    A->>D: SELECT parametrizado (somente leitura)
+    D-->>A: Registro sintético ou vazio
+    A-->>P: Resultado da consulta
+    P-->>A: Resposta sem geração
+  else Política ou checklist
+    P->>E: Recuperar seções por cosseno
+    E-->>P: Evidências ranqueadas
+    opt Evidência acima do limiar
+      alt Checklist com etapas numeradas
+        P->>P: Transcreve lista do trecho aprovado
+      else Consulta a política
+        P->>M: Instrução + evidência + pergunta
+        M-->>P: Resposta e uso de tokens
+      end
+      P->>P: Guardrail de saída
+    end
+    P-->>A: Resposta com fontes ou abstinência
+  end
+  A-->>W: Resultado estruturado
+  W-->>C: Resposta, fontes e rastro

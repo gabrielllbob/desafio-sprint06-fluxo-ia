@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Fluxo.Api.Tests/Fluxo.Api.Tests.csproj" />
+  <Project Path="Fluxo.Api/Fluxo.Api.csproj" />
+</Solution>

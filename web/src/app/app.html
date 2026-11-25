@@ -1,0 +1,58 @@
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topbar on-dark" data-testid="app-header">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="#1c3a48" /><path d="M9 22c4-1 5-11 14-12" fill="none" stroke="#D8F2E9" stroke-width="3" stroke-linecap="round" /><circle cx="9" cy="22" r="3" fill="#2FB39A" /><circle cx="23" cy="10" r="3" fill="#D8F2E9" /></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Fluxo IA</span>
+        <span class="brand__org">Horizonte Atendimento</span>
+      </span>
+    </div>
+
+    <div class="topbar__status">
+      <span class="env-badge" data-testid="env-badge" title="Ambiente local com dados sintéticos">
+        <span class="env-badge__dot" aria-hidden="true"></span> Demo local<span class="topbar__wide"> · dados sintéticos</span>
+      </span>
+      @if (!online()) {
+        <span class="badge tone-warning" data-testid="network-status"><app-icon name="wifi-off" /> Sem rede</span>
+      }
+      @if (auth.isAuthenticated()) {
+        <span class="session-pill" data-testid="session-status"><app-icon name="lock" /> <span class="topbar__wide">Sessão </span>ativa</span>
+        <button type="button" class="btn btn--small topbar__logout" data-testid="logout" (click)="signOut()">
+          <app-icon name="logout" /> <span class="topbar__wide">Encerrar</span><span class="sr-only"> sessão</span>
+        </button>
+      }
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="main" tabindex="-1">
+  @if (auth.isAuthenticated()) {
+    <div class="workbench" data-testid="workbench">
+      <div class="workbench__intro">
+        <p class="eyebrow">Estação de trabalho</p>
+        <h1>Consulta de políticas e protocolos</h1>
+        <p class="caption">Respostas citam a seção de origem. O assistente não autoriza despesas nem substitui o RH.</p>
+      </div>
+      <div class="workbench__grid">
+        <app-chat-panel class="workbench__chat" [canOpen]="canOpenSource" (openSource)="openSource($event)" />
+        <aside class="workbench__aside" aria-label="Catálogo">
+          <app-catalog-panel (openDocument)="openDocument($event)" />
+        </aside>
+      </div>
+    </div>
+  } @else {
+    <app-access-form />
+  }
+</main>
+
+<footer class="footer">
+  <p class="caption">Fluxo IA · Desafio Sprint 06 · protótipo acadêmico com base documental sintética. Não utilize dados reais.</p>
+</footer>
+
+<app-document-dialog [document]="dialogDoc()" [sectionId]="dialogSection()" (closed)="onDialogClosed()" />
+
+<div class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="live-region">{{ announcer.message() }}</div>
