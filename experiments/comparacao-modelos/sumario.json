@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-01T14:27:28.987053+00:00",
+  "provider": "qwen2.5-1.5b-onnx",
+  "threshold": 0.86,
+  "documents": 6,
+  "chunks": 18,
+  "modes": {
+    "rag_modelo_alternativo": {
+      "n": 12,
+      "checks_ok": 8,
+      "matched_n": 12,
+      "matched_pass": 8,
+      "status_ok": 12,
+      "doc_cases": 10,
+      "top1": 9,
+      "hit_at_3": 9,
+      "source_ok": 9,
+      "blocked": 0,
+      "unknown": 2,
+      "median_ms": 155714.97,
+      "generated": 10,
+      "input_tokens": 2806,
+      "output_tokens": 551
+    }
+  }
+}

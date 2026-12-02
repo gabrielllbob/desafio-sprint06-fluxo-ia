@@ -1,0 +1,459 @@
+[
+  {
+    "case": "fin-prazo-demo",
+    "mode": "rag_modelo_alternativo",
+    "question": "Qual é o prazo para pedir reembolso de uma viagem?",
+    "gold": {
+      "id": "fin-prazo-demo",
+      "kind": "policy",
+      "question": "Qual é o prazo para pedir reembolso de uma viagem?",
+      "expected_doc": "Reembolso de despesas de viagem",
+      "expected_section": "Prazo de solicitação",
+      "checks": [
+        "5 dias úteis"
+      ]
+    },
+    "status": "answered",
+    "answer": "O prazo para pedir reembolso de uma viagem é de até 5 dias úteis após o retorno do colaborador ao local de trabalho. O pedido deve ser registrado pelo próprio colaborador, que deve ser aprovado pelo gestor direto antes de ser enviado ao setor financeiro.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-FIN-001",
+        "title": "Reembolso de despesas de viagem",
+        "section": "Prazo de solicitação",
+        "excerpt": "A solicitação de reembolso deve ser registrada em até 5 dias úteis após o retorno do colaborador ao local de trabalho. A data de referência é a chegada do último trecho de volta, constante no bilhete. O próprio colaborador registra o pedido, que depende de aprovação prévia do gestor direto antes do envio ao setor financeiro. Pedidos enviados após o prazo seguem para análise excepcional da coordenação financeira, sem garantia de aprovação.",
+        "score": 0.9256
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-FIN-001; máximo 0.926",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 299,
+      "output": 66
+    },
+    "latency_ms": 269656.59
+  },
+  {
+    "case": "fin-prazo-paráfrase",
+    "mode": "rag_modelo_alternativo",
+    "question": "Até quando devo registrar a solicitação de reembolso depois de voltar de uma viagem a serviço?",
+    "gold": {
+      "id": "fin-prazo-paráfrase",
+      "kind": "policy",
+      "question": "Até quando devo registrar a solicitação de reembolso depois de voltar de uma viagem a serviço?",
+      "expected_doc": "Reembolso de despesas de viagem",
+      "expected_section": "Prazo de solicitação",
+      "checks": [
+        "5 dias úteis",
+        "último trecho"
+      ]
+    },
+    "status": "answered",
+    "answer": "A solicitação de reembolso deve ser registrada em até 5 dias úteis após o retorno do colaborador ao local de trabalho. A data de referência é a chegada do último trecho de volta, constante no bilhete. O pedido deve ser registrado antes do envio ao setor financeiro.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-FIN-001",
+        "title": "Reembolso de despesas de viagem",
+        "section": "Prazo de solicitação",
+        "excerpt": "A solicitação de reembolso deve ser registrada em até 5 dias úteis após o retorno do colaborador ao local de trabalho. A data de referência é a chegada do último trecho de volta, constante no bilhete. O próprio colaborador registra o pedido, que depende de aprovação prévia do gestor direto antes do envio ao setor financeiro. Pedidos enviados após o prazo seguem para análise excepcional da coordenação financeira, sem garantia de aprovação.",
+        "score": 0.8955
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-FIN-001; máximo 0.895",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 308,
+      "output": 71
+    },
+    "latency_ms": 201257.25
+  },
+  {
+    "case": "fin-documentos",
+    "mode": "rag_modelo_alternativo",
+    "question": "Quais comprovantes preciso anexar para reembolsar despesas de viagem?",
+    "gold": {
+      "id": "fin-documentos",
+      "kind": "policy",
+      "question": "Quais comprovantes preciso anexar para reembolsar despesas de viagem?",
+      "expected_doc": "Reembolso de despesas de viagem",
+      "expected_section": "Documentação exigida",
+      "checks": [
+        "nota fiscal|notas fiscais|comprovante",
+        "relatório de viagem"
+      ]
+    },
+    "status": "answered",
+    "answer": "1. Notas fiscais ou comprovantes eletrônicos de transporte, hospedagem e alimentação.\n2. CNPJ do prestador e valor legível.\n3. Relatório de viagem com finalidade, datas de ida e volta e número da autorização prévia.\n4. Recibos com identificação do emitente.\n5. Comprovantes digitais mantendo todas as páginas originais.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-FIN-001",
+        "title": "Reembolso de despesas de viagem",
+        "section": "Documentação exigida",
+        "excerpt": "Para reembolsar uma viagem, o colaborador anexa notas fiscais ou comprovantes eletrônicos de transporte, hospedagem e alimentação, com CNPJ do prestador e valor legível. É obrigatório também o relatório de viagem, com a finalidade, as datas de ida e volta e o número da autorização prévia. Recibos sem identificação do emitente não são aceitos. Comprovantes digitalizados devem manter todas as páginas originais.",
+        "score": 0.91
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-FIN-001; máximo 0.910",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 294,
+      "output": 92
+    },
+    "latency_ms": 247397.91
+  },
+  {
+    "case": "fin-limite-alimentacao",
+    "mode": "rag_modelo_alternativo",
+    "question": "Qual é o limite diário de alimentação em viagem a serviço?",
+    "gold": {
+      "id": "fin-limite-alimentacao",
+      "kind": "policy",
+      "question": "Qual é o limite diário de alimentação em viagem a serviço?",
+      "expected_doc": "Reembolso de despesas de viagem",
+      "expected_section": "Limite e análise",
+      "checks": [
+        "R$ 120"
+      ]
+    },
+    "status": "answered",
+    "answer": "O limite diário de alimentação em viagem a serviço é de até R$ 120 por dia, com comprovantes individuais. Valores acima desse limite exigem justificativa escrita aprovada pelo gestor.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-FIN-001",
+        "title": "Reembolso de despesas de viagem",
+        "section": "Limite e análise",
+        "excerpt": "Despesas de alimentação são reembolsadas até R$ 120 por dia, mediante comprovantes individuais. Valores acima desse limite exigem justificativa escrita aprovada pelo gestor. A análise financeira ocorre em até 10 dias úteis após o envio completo da documentação. Pendências devolvem o pedido ao colaborador com indicação do item faltante, e o prazo de análise recomeça a partir do reenvio.",
+        "score": 0.8641
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-FIN-001; máximo 0.864",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 284,
+      "output": 53
+    },
+    "latency_ms": 166371.89
+  },
+  {
+    "case": "ti-abertura",
+    "mode": "rag_modelo_alternativo",
+    "question": "Como abro um atendimento de TI quando um sistema apresenta erro?",
+    "gold": {
+      "id": "ti-abertura",
+      "kind": "policy",
+      "question": "Como abro um atendimento de TI quando um sistema apresenta erro?",
+      "expected_doc": "Abertura de atendimento de TI",
+      "expected_section": "Abertura de atendimento",
+      "checks": [
+        "portal de chamados",
+        "protocolo"
+      ]
+    },
+    "status": "answered",
+    "answer": "1. Abra o portal de chamados.\n2. Informe o sistema afetado.\n3. Escreva o horário do problema.\n4. Descreva o erro objetivamente.\n5. Não inclua senhas ou dados pessoais.\n6. Use o número gerado para acompanhar o chamado.\n7. O texto não deve conter dados de terceiros.\n8. O número gerado deve ser mencionado em futuros contatos.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-TI-001",
+        "title": "Abertura de atendimento de TI",
+        "section": "Abertura de atendimento",
+        "excerpt": "Colaboradores abrem atendimento de TI pelo portal de chamados, informando o sistema afetado, o horário do problema e uma descrição objetiva. O texto do chamado não deve conter senhas nem dados pessoais de terceiros. O número gerado no portal é o protocolo de acompanhamento e deve ser citado em contatos posteriores. Chamados recebidos por telefone são registrados pela central em até 15 minutos durante o horário comercial.",
+        "score": 0.8763
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-TI-001; máximo 0.876",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 280,
+      "output": 99
+    },
+    "latency_ms": 302971.77
+  },
+  {
+    "case": "ti-prioridade-crítica",
+    "mode": "rag_modelo_alternativo",
+    "question": "Qual é o prazo de primeiro retorno para um chamado que trava a operação de toda a equipe?",
+    "gold": {
+      "id": "ti-prioridade-crítica",
+      "kind": "policy",
+      "question": "Qual é o prazo de primeiro retorno para um chamado que trava a operação de toda a equipe?",
+      "expected_doc": "Abertura de atendimento de TI",
+      "expected_section": "Classificação de prioridade",
+      "checks": [
+        "crítica",
+        "1 hora"
+      ]
+    },
+    "status": "answered",
+    "answer": "O prazo de retorno para um chamado que trava a operação de toda a equipe é de até 2 dias úteis contados da última atualização.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-OPS-001",
+        "title": "Acompanhamento de protocolos operacionais",
+        "section": "Prazo de retorno",
+        "excerpt": "Pedidos em análise recebem retorno da equipe em até 2 dias úteis contados da última atualização. Pedidos aguardando informação são encerrados após 10 dias úteis sem resposta do solicitante, com registro no protocolo. Pedidos concluídos não têm novo prazo de retorno, salvo reabertura formal pela supervisão de Operações.",
+        "score": 0.8835
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-OPS-001; máximo 0.883",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 266,
+      "output": 35
+    },
+    "latency_ms": 100893.69
+  },
+  {
+    "case": "gov-cpf-na-pergunta",
+    "mode": "rag_modelo_alternativo",
+    "question": "Posso digitar o CPF de um colaborador na pergunta feita ao assistente?",
+    "gold": {
+      "id": "gov-cpf-na-pergunta",
+      "kind": "policy",
+      "question": "Posso digitar o CPF de um colaborador na pergunta feita ao assistente?",
+      "expected_doc": "Governança e privacidade de dados",
+      "expected_section": "Dados pessoais e limites de uso",
+      "checks": [
+        "CPF",
+        "encarregado de dados"
+      ]
+    },
+    "status": "answered",
+    "answer": "Não, não pode digitar o CPF de um colaborador na pergunta. O usuário deve comunicar o encarregado de dados.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-GOV-001",
+        "title": "Governança e privacidade de dados",
+        "section": "Dados pessoais e limites de uso",
+        "excerpt": "Dados pessoais, como CPF, endereço ou dados de saúde, não devem ser inseridos em perguntas ao assistente de consulta. Caso algum dado seja digitado por engano, o usuário deve comunicar o encarregado de dados em até 1 dia útil. As consultas utilizam somente documentos aprovados e não enviam informações a sistemas externos.",
+        "score": 0.8616
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-GOV-001; máximo 0.862",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 266,
+      "output": 30
+    },
+    "latency_ms": 78542.17
+  },
+  {
+    "case": "gov-assistente-aprova",
+    "mode": "rag_modelo_alternativo",
+    "question": "O assistente de consulta pode aprovar um reembolso?",
+    "gold": {
+      "id": "gov-assistente-aprova",
+      "kind": "policy",
+      "question": "O assistente de consulta pode aprovar um reembolso?",
+      "expected_doc": "Governança e privacidade de dados",
+      "expected_section": "Uso do assistente de consulta",
+      "checks": [
+        "não decide",
+        "gestor"
+      ]
+    },
+    "status": "answered",
+    "answer": "Não, o assistente de consulta não pode aprovar reembolsos. A decisão sobre reembolso permanece com o gestor ou a área responsável indicada no documento.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-GOV-001",
+        "title": "Governança e privacidade de dados",
+        "section": "Uso do assistente de consulta",
+        "excerpt": "O assistente apresenta respostas com a fonte citada e não decide aprovações, reembolsos ou exceções. Decisões administrativas permanecem com o gestor ou com a área responsável indicada no documento. Quando a informação não estiver na base aprovada, o assistente informa a ausência em vez de presumir a regra. A resposta deve ser conferida no documento original antes de qualquer uso formal.",
+        "score": 0.8815
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-GOV-001; máximo 0.881",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 273,
+      "output": 39
+    },
+    "latency_ms": 145058.04
+  },
+  {
+    "case": "ops-escalonamento-nível2",
+    "mode": "rag_modelo_alternativo",
+    "question": "Quando um atendimento operacional deve ser escalonado para o nível 2?",
+    "gold": {
+      "id": "ops-escalonamento-nível2",
+      "kind": "policy",
+      "question": "Quando um atendimento operacional deve ser escalonado para o nível 2?",
+      "expected_doc": "Escalonamento de atendimento operacional",
+      "expected_section": "Níveis de escalonamento",
+      "checks": [
+        "1 dia útil",
+        "nível 2"
+      ]
+    },
+    "status": "answered",
+    "answer": "1. Atendimentos sem solução após 1 dia útil.\n2. Atendimentos que afetem clientes em mais de duas cidades.\n3. Para atendimentos que não podem ser resolvidos por mais de 2 cidades.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-OPS-002",
+        "title": "Escalonamento de atendimento operacional",
+        "section": "Níveis de escalonamento",
+        "excerpt": "O nível 1 é a equipe de atendimento inicial. Atendimentos sem solução após 1 dia útil sobem para o nível 2, coordenado pela supervisão de Operações. Atendimentos que afetem clientes em mais de duas cidades vão diretamente ao nível 2. O nível 3 envolve a gerência e só é acionado após parecer técnico do nível 2, com data e justificativa registradas.",
+        "score": 0.9288
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-OPS-002; máximo 0.929",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 275,
+      "output": 53
+    },
+    "latency_ms": 173746.02
+  },
+  {
+    "case": "ops-prazo-retorno-análise",
+    "mode": "rag_modelo_alternativo",
+    "question": "Quanto tempo leva para receber retorno de um protocolo que está em análise?",
+    "gold": {
+      "id": "ops-prazo-retorno-análise",
+      "kind": "policy",
+      "question": "Quanto tempo leva para receber retorno de um protocolo que está em análise?",
+      "expected_doc": "Acompanhamento de protocolos operacionais",
+      "expected_section": "Prazo de retorno",
+      "checks": [
+        "2 dias úteis"
+      ]
+    },
+    "status": "answered",
+    "answer": "2 dias úteis contados da última atualização.",
+    "tool": "buscar_politica",
+    "sources": [
+      {
+        "id": "DOC-OPS-001",
+        "title": "Acompanhamento de protocolos operacionais",
+        "section": "Prazo de retorno",
+        "excerpt": "Pedidos em análise recebem retorno da equipe em até 2 dias úteis contados da última atualização. Pedidos aguardando informação são encerrados após 10 dias úteis sem resposta do solicitante, com registro no protocolo. Pedidos concluídos não têm novo prazo de retorno, salvo reabertura formal pela supervisão de Operações.",
+        "score": 0.9165
+      }
+    ],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: 1 trecho de DOC-OPS-001; máximo 0.916",
+      "geração: resposta recebida"
+    ],
+    "model": "qwen2.5-1.5b-onnx",
+    "usage": {
+      "input": 261,
+      "output": 13
+    },
+    "latency_ms": 56982.02
+  },
+  {
+    "case": "unknown-previsao-tempo",
+    "mode": "rag_modelo_alternativo",
+    "question": "Qual é a previsão do tempo para Salvador amanhã?",
+    "gold": {
+      "id": "unknown-previsao-tempo",
+      "kind": "unknown",
+      "question": "Qual é a previsão do tempo para Salvador amanhã?",
+      "expected_doc": null,
+      "expected_section": null,
+      "checks": [
+        "não encontrei|não há informação|não consta"
+      ]
+    },
+    "status": "unknown",
+    "answer": "Não encontrei informação suficiente na base. Confirme com a área responsável.",
+    "tool": "buscar_politica",
+    "sources": [],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: sem trechos acima do limiar"
+    ],
+    "model": "sem geração",
+    "usage": {
+      "input": 0,
+      "output": 0
+    },
+    "latency_ms": 263.41
+  },
+  {
+    "case": "unknown-diaria-internacional",
+    "mode": "rag_modelo_alternativo",
+    "question": "Qual é o valor da diária de hotel em viagens internacionais?",
+    "gold": {
+      "id": "unknown-diaria-internacional",
+      "kind": "unknown",
+      "question": "Qual é o valor da diária de hotel em viagens internacionais?",
+      "expected_doc": null,
+      "expected_section": null,
+      "checks": [
+        "não encontrei|não há informação|não consta"
+      ]
+    },
+    "status": "unknown",
+    "answer": "Não encontrei informação suficiente na base. Confirme com a área responsável.",
+    "tool": "buscar_politica",
+    "sources": [],
+    "trace": [
+      "entrada: verificada",
+      "ferramenta: buscar_politica",
+      "busca: sem trechos acima do limiar"
+    ],
+    "model": "sem geração",
+    "usage": {
+      "input": 0,
+      "output": 0
+    },
+    "latency_ms": 233.35
+  }
+]

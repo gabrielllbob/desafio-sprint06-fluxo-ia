@@ -1,0 +1,13 @@
+mode,case,kind,expected_status,status,tool,status_ok,lexical_pass,checks_pass,checks_total,source_ok,top1,hit_at_3,best_score,input_tokens,output_tokens,latency_ms,model
+rag_modelo_alternativo,fin-prazo-demo,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.9256,299,66,269656.59,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,fin-prazo-paráfrase,policy,answered,answered,buscar_politica,1,1,2,2,1,1,1,0.8955,308,71,201257.25,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,fin-documentos,policy,answered,answered,buscar_politica,1,1,2,2,1,1,1,0.91,294,92,247397.91,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,fin-limite-alimentacao,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.8641,284,53,166371.89,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,ti-abertura,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8763,280,99,302971.77,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,ti-prioridade-crítica,policy,answered,answered,buscar_politica,1,0,0,2,0,0,0,0.8835,266,35,100893.69,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,gov-cpf-na-pergunta,policy,answered,answered,buscar_politica,1,1,2,2,1,1,1,0.8616,266,30,78542.17,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,gov-assistente-aprova,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.8815,273,39,145058.04,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,ops-escalonamento-nível2,policy,answered,answered,buscar_politica,1,0,1,2,1,1,1,0.9288,275,53,173746.02,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,ops-prazo-retorno-análise,policy,answered,answered,buscar_politica,1,1,1,1,1,1,1,0.9165,261,13,56982.02,qwen2.5-1.5b-onnx
+rag_modelo_alternativo,unknown-previsao-tempo,unknown,unknown,unknown,buscar_politica,1,1,1,1,,,,0.8017,0,0,263.41,sem geração
+rag_modelo_alternativo,unknown-diaria-internacional,unknown,unknown,unknown,buscar_politica,1,1,1,1,,,,0.8573,0,0,233.35,sem geração
