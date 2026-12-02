@@ -2,16 +2,25 @@
 
 Protótipo do Desafio Sprint 06 — Desenvolvimento com Inteligência Artificial Generativa. A Horizonte Atendimento é fictícia. O assistente consulta documentos internos, informa o status de protocolos sintéticos e monta checklists. Não executa tarefas de RH, não modifica protocolos e não envia dados reais.
 
-- [Plano e critérios](PLANO.md) · [Design system](docs/DESIGN_SYSTEM.md)
-- [Relatório técnico em PDF](docs/documentacao_tecnica.pdf) · [Versão editável](docs/documentacao_tecnica.docx)
-- [Perguntas de avaliação](experiments/cases.json) · [Dados da execução e respostas](experiments/evidencias/)
-- [Diagramas editáveis](docs/assets/diagrams/) · [Capturas reais](docs/assets/screenshots/)
+## Para o avaliador — veja sem instalar
+
+**Comece pelo [relatório técnico revisado (PDF)](docs/documentacao_tecnica.pdf)**. A seção **10.1** mapeia os critérios do desafio para as evidências; a seção **8** aponta para as revisões fixas do código e dos experimentos. Consulte também o [Word editável](docs/documentacao_tecnica.docx) ou os [downloads da edição pública `v1.0.1`](https://github.com/gabrielllbob/desafio-sprint06-fluxo-ia/releases/tag/v1.0.1).
+
+| Quero conferir… | Abra diretamente |
+|---|---|
+| O aplicativo em funcionamento | [Chat com fonte](docs/assets/screenshots/04-chat.png) · [Checklist](docs/assets/screenshots/06-checklist.png) · [Validação no navegador](docs/assets/screenshots/validacao.json) |
+| O planejamento e a arquitetura | [Plano e critérios](PLANO.md) · [Diagrama da arquitetura](docs/assets/diagrams/arquitetura.png) · [Diagramas editáveis](docs/assets/diagrams/) |
+| O que foi testado | [Casos e critérios esperados](experiments/cases.json) · [Respostas e métricas do ensaio original](experiments/evidencias/) |
+| A comparação entre os dois tamanhos de modelo | [Resultados e reprodução do ensaio complementar](experiments/comparacao-modelos/) |
+| Como rodar a prática | [Instalação e execução](#instalação-e-execução) · [Três cenários para testar](#reprodução-dos-resultados) |
+
+**Como interpretar os números:** no ensaio estrito original, 18/18 casos tiveram o estado esperado, mas só 10/18 cumpriram todos os critérios do ensaio. Na comparação complementar, nas mesmas 12 perguntas e com o prompt estrito, os modelos locais de 0,5B e 1,5B atenderam a 4/12 e 8/12, respectivamente. O protótipo demonstrou funcionamento técnico, não segurança, precisão operacional nem conformidade integral com a WCAG. Os ensaios foram locais, **sem execução no Amazon Bedrock Playgrounds**.
 
 ![Arquitetura do Fluxo IA](docs/assets/diagrams/arquitetura.png)
 
-## Pré-requisitos (Windows, sem Docker ou administrador)
+## Instalação e execução
 
-Python 3.13, .NET SDK 10, Node.js **24.15+** com npm, Git e PowerShell. Downloads de modelos somam cerca de 930 MB e não são comitados. Para a primeira instalação, use rede com acesso a PyPI, npm, NuGet e Hugging Face. Depois disso, a inferência ONNX local não precisa de credencial nem faz chamadas de IA à nuvem.
+**Pré-requisitos (Windows, sem Docker ou administrador):** Python 3.13, .NET SDK 10, Node.js **24.15+** com npm, Git e PowerShell. Downloads de modelos somam cerca de 930 MB e não são comitados. Para a primeira instalação, use rede com acesso a PyPI, npm, NuGet e Hugging Face. Depois disso, a inferência ONNX local não precisa de credencial nem faz chamadas de IA à nuvem.
 
 ```powershell
 git clone https://github.com/gabrielllbob/desafio-sprint06-fluxo-ia.git
@@ -73,4 +82,4 @@ Os resultados em `experiments/calibracao-inicial/` são de uma versão anterior 
 
 A atividade é individual. O material foi preparado com auxílio de IA na implementação, documentação e revisão automatizada. Antes do envio, confira as regras do docente, valide os resultados com suas próprias consultas e identifique o PDF com seu nome completo. Não envie esta demonstração como serviço de produção.
 
-Para gerar uma cópia identificada sem alterar a edição pública, instale `requirements-docs.txt` na `.venv` e execute `python -m scripts.build_report --revision SHA --author "Seu nome completo" --output-dir .local/entrega` com o Python da `.venv`. Use o SHA completo apontado na seção de rastreabilidade do relatório público e renomeie o PDF para `seunomecompleto_desafiosprint06.pdf` antes de enviar pelo AVA.
+O GitHub é a referência pública do código e das evidências, **não substitui o envio da edição nominal no AVA**. O gerador original `scripts/build_report.py` e seu texto-base `docs/RELATORIO.md` correspondem à documentação de `v1.0.0`; para ler a edição revisada, use o PDF ou o Word no topo deste README.
